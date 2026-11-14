@@ -6,8 +6,8 @@ resource "proxmox_virtual_environment_vm" "test_vm" {
   node_name = data.proxmox_virtual_environment_nodes.cluster.names[0]
   vm_id     = 101
   name      = "test-vm"
-  started = false
-  on_boot = false
+  started   = false
+  on_boot   = false
 
   cpu {
     cores = 2
@@ -15,5 +15,16 @@ resource "proxmox_virtual_environment_vm" "test_vm" {
 
   memory {
     dedicated = 2048
+  }
+
+  disk {
+    datastore_id = "apps"
+    interface    = "scsi0"
+    size         = 10
+  }
+
+  network_device {
+    model  = "virtio"
+    bridge = "vmbr0"
   }
 }
