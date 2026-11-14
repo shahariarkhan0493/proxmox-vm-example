@@ -4,8 +4,8 @@ terraform {
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"
-      # Sep 2026 latest
-      version = "= 0.114.0"
+      # Nov 2026 latest
+      version = "~> 0.122.0"
     }
   }
 }
