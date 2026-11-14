@@ -1,19 +1,26 @@
 # Deploying Proxmox VMs using Terraform
 
-This first stage creates VM 101 (`vm-test`) at 192.168.1.5 on pve1.
+This first stage creates VM 101 (`vm-test`) pve1.
 The existing VM 100 is not imported into this Terraform state.
+It will download Debian, import the Debian OS disk, configure your SSH login and DHCP, then start the VM.
 
 We are using bpg/proxmox provider
 
-VM configuration:
-- 2 CPU cores
-- 4096 MiB RAM  
-- 40 GiB disk on `apps`
-- VirtIO SCSI single controller
-- I/O thread and VirtIO network adapter on `vmbr0` 
+## cloud-init
 
-Debian 13 is installed from the official generic amd64 cloud image
-The image is downloaded to `local` and imported into `apps` through the API.
+We are using Debian cloud image.
+
+In the `disk` block, it is downloading the image and importing the OS disk
+
+The `initialization` block within the vm resource defines cloud-init:
+    - Creates skhomelab login.
+    - Authorises your existing SSH public key.
+    - Requests an IP address from the router using DHCP.
+
+Check Debian installer disc in proxmox:
+```sh
+pvesm list local --content iso
+```
 
 ## Initialise and review (in local machine)
 
@@ -29,7 +36,7 @@ printf '\n'
 export PROXMOX_VE_API_TOKEN="terraform@pve!provider=${terraform_token_secret}"
 unset terraform_token_secret
 
-terraform plan -out=vm.tfplan
+terraform plan -var-file=variables.tfvars
 ```
 
 The token is passed by environment, not stored in a `.tf` file.
@@ -44,5 +51,5 @@ updates or deletions.
 After reviewing the saved plan, from the same directory and shell:
 
 ```sh
-terraform apply vm.tfplan
+terraform apply -var-file=variables.tfvars
 ```
