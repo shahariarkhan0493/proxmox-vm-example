@@ -25,6 +25,7 @@ terraform validate
 
 read -rs 'terraform_token_secret?Paste Proxmox token secret: '
 printf '\n'
+[ENTER PROXMOX TOKEN SECRET]
 export PROXMOX_VE_API_TOKEN="terraform@pve!provider=${terraform_token_secret}"
 unset terraform_token_secret
 
