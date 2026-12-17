@@ -19,7 +19,7 @@ resource "proxmox_virtual_environment_vm" "test_vm" {
   }
 
   disk {
-    datastore_id = "apps"
+    datastore_id = "apps"Ÿ
     interface    = "scsi0"
     size         = 10
 
